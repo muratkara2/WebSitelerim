@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rezervasyonlar - Admin</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: #050505;
+      color: #f8f6f1;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin-bottom: 2rem;
+      color: #e0a96d;
+    }
+
+    .reload-btn {
+      background: #e0a96d;
+      color: #1a120a;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .reload-btn:hover {
+      opacity: 0.9;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(24, 14, 8, 0.85);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+    }
+
+    th {
+      background: #e0a96d;
+      color: #1a120a;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 2rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 2rem;
+      color: #e0a96d;
+      text-decoration: none;
+      border-bottom: 1px solid #e0a96d;
+    }
+
+    .back-link:hover {
+      opacity: 0.8;
+    }
+
+    .date-cell {
+      color: #e0a96d;
+      font-weight: 500;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      background: rgba(169, 208, 142, 0.3);
+      color: #ccf3d0;
+      font-size: 0.85rem;
+    }
+
+    .action-cell {
+      white-space: nowrap;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 6px;
+      padding: 0.55rem 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 0.5rem;
+    }
+
+    .edit-btn {
+      background: #e0a96d;
+      color: #1a120a;
+    }
+
+    .delete-btn {
+      background: #8d3c3c;
+      color: #fff4f4;
+    }
+
+    .action-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📋 Gelen Rezervasyonlar</h1>
+    
+    <button class="reload-btn" onclick="loadReservations()">Yenile</button>
+    
+    <div class="table-wrap">
+      <table id="reservationsTable">
+        <thead>
+          <tr>
+            <th>Ad Soyad</th>
+            <th>Email</th>
+            <th>Telefon</th>
+            <th>Kişi Sayısı</th>
+            <th>Tarih</th>
+            <th>Not</th>
+            <th>Hazır Yiyecekler</th>
+            <th>Kayıt Tarihi</th>
+            <th>İşlem</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr class="empty">
+            <td colspan="9">Yükleniyor...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <a href="/index.html" class="back-link">← Anasayfaya Dön</a>
+  </div>
+
+  <script>
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function formatDateInput(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
+    }
+
+    function askForReservationData(reservation) {
+      const name = prompt('Ad Soyad:', reservation.name);
+      if (name === null) return null;
+
+      const email = prompt('Email:', reservation.email);
+      if (email === null) return null;
+
+      const phone = prompt('Telefon:', reservation.phone);
+      if (phone === null) return null;
+
+      const size = prompt('Kişi Sayısı:', reservation.size);
+      if (size === null) return null;
+
+      const date = prompt('Tarih (YYYY-AA-GG):', formatDateInput(reservation.date));
+      if (date === null) return null;
+
+      const note = prompt('Not:', reservation.note || '');
+      if (note === null) return null;
+
+      const preorderItems = prompt('Masada hazır olacak yiyecekler / içecekler (virgülle ayır):', reservation.preorderItems || '');
+      if (preorderItems === null) return null;
+
+      return {
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        size: size.trim(),
+        date: date.trim(),
+        note: note.trim(),
+        preorderItems: preorderItems.trim()
+      };
+    }
+
+    async function deleteReservation(id) {
+      if (!confirm('Bu rezervasyonu silmek istediğine emin misin?')) return;
+
+      try {
+        const response = await fetch(`/api/reservation/${id}`, {
+          method: 'DELETE'
+        });
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || 'Rezervasyon silinemedi.');
+            <th>Hazır Yiyecekler</th>
+        }
+
+        loadReservations();
+      } catch (error) {
+        alert(error.message);
+      }
+            <td colspan="9">Yükleniyor...</td>
+
+    async function editReservation(id) {
+      try {
+        const response = await fetch('/api/reservations');
+        const result = await response.json();
+        const reservation = result.data.find(item => String(item.id) === String(id));
+
+        if (!reservation) {
+          alert('Rezervasyon bulunamadı.');
+          return;
+        }
+
+        const updated = askForReservationData(reservation);
+        if (!updated) return;
+
+        const updateResponse = await fetch(`/api/reservation/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updated)
+        });
+
+        const updateResult = await updateResponse.json();
+        if (!updateResponse.ok || !updateResult.success) {
+          throw new Error(updateResult.error || 'Rezervasyon güncellenemedi.');
+        }
+
+        loadReservations();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    function loadReservations() {
+      fetch('http://localhost:3000/api/reservations')
+        .then(response => response.json())
+        .then(result => {
+          const tbody = document.getElementById('tableBody');
+          
+          if (!result.success || result.data.length === 0) {
+            tbody.innerHTML = '<tr class="empty"><td colspan="9">Henüz rezervasyon yok.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = result.data.map(res => `
+            <tr>
+              <td>${escapeHtml(res.name)}</td>
+              <td>${escapeHtml(res.email)}</td>
+              <td>${escapeHtml(res.phone)}</td>
+              <td>${escapeHtml(res.size)}</td>
+              <td class="date-cell">${new Date(res.date).toLocaleDateString('tr-TR')}</td>
+              <td>${escapeHtml(res.note || '-')}</td>
+              <td>${escapeHtml(res.preorderItems || '-')}</td>
+              <td>${new Date(res.createdAt).toLocaleString('tr-TR')}</td>
+              <td class="action-cell">
+                <button class="action-btn edit-btn" data-action="edit" data-id="${res.id}">Düzenle</button>
+                <button class="action-btn delete-btn" data-action="delete" data-id="${res.id}">Sil</button>
+              </td>
+            </tr>
+          `).join('');
+        })
+        .catch(error => {
+          console.error('Hata:', error);
+          document.getElementById('tableBody').innerHTML = 
+            '<tr class="empty"><td colspan="9">⚠️ Sunucuya bağlanılamadı. Lütfen sunucuyu çalıştırın.</td></tr>';
+        });
+    }
+
+    // Sayfa yüklendiğinde veri getir
+    loadReservations();
+
+    document.getElementById('tableBody').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+
+      const { action, id } = button.dataset;
+      if (action === 'edit') {
+        editReservation(id);
+      }
+
+      if (action === 'delete') {
+        deleteReservation(id);
+      }
+    });
+
+    // 5 saniyede bir otomatik güncelle
+    setInterval(loadReservations, 5000);
+  </script>
+</body>
+</html>

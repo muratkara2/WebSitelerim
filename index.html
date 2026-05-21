@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MKO Cafe</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <span class="eyebrow">MKO CAFE</span>
+      <h1>Kahvenin ritmini MKO'nun kalbinde hissedin.</h1>
+      <p class="intro">Gündüzleri sakin bir çalışma adresi, akşamları zarif sohbetlerin buluşması. MKO, taze çekirdekleri, özenli sunumları ve sıcak misafirperverliğiyle her yudumda başka bir hikâye anlatıyor.</p>
+      <div class="hero-actions">
+        <a class="btn btn--ghost" href="menu.html">Hakkımızda</a>
+      </div>
+    </header>
+
+    <section class="signature">
+      <div>
+        <div class="pill">özel reçeteler</div>
+        <h2>Sadece MKO'da tadabileceğin yiyecek & içecekler</h2>
+        <p>Barista ve mutfak ekibimiz aynı tezgahta çalışıyor. Bu yüzden fincandan tabağa kadar uzanan menüde aromalar birbirine dokunuyor. Aşağıdan hikayeleri açıp her reçetenin detayını keşfedebilirsin.</p>
+      </div>
+
+      <div class="recipe-grid">
+        <article class="recipe-card">
+          <div class="recipe-header">
+            <div class="summary-text">
+              <span class="title">Safranlı Honey Latte</span>
+              <span class="subtitle">safran • çiçek balı • espresso</span>
+            </div>
+            <span class="recipe-price">175₺</span>
+          </div>
+          <p>Isınan safran iplikleri çiçek balıyla infüze edilip tuzlu karamelle dengeleniyor, üzerine ev yapımı badem sütü mikro köpükle kapanıyor.</p>
+        </article>
+
+        <article class="recipe-card">
+          <div class="recipe-header">
+            <div class="summary-text">
+              <span class="title">Kakuleli Soğuk Brew Tonic</span>
+              <span class="subtitle">kakule • bergamot tonic • cold brew</span>
+            </div>
+            <span class="recipe-price">165₺</span>
+          </div>
+          <p>48 saatlik soğuk demleme kakule kabuklarıyla dinleniyor, servis öncesi bergamot tonikle birleşip misket limonu kabuğuyla tazeleniyor.</p>
+        </article>
+
+        <article class="recipe-card">
+          <div class="recipe-header">
+            <div class="summary-text">
+              <span class="title">Trüflü Burrata Tost</span>
+              <span class="subtitle">ekşi maya • burrata • trüf tuzu</span>
+            </div>
+            <span class="recipe-price">210₺</span>
+          </div>
+          <p>Odun fırınından çıkan ekşi mayaya burrata yerleşiyor; üzeri trüf tuzu, kavrulmuş domates ve fesleğen yağ karışımıyla tamamlanıyor.</p>
+        </article>
+
+        <article class="recipe-card">
+          <div class="recipe-header">
+            <div class="summary-text">
+              <span class="title">İncirli Karamel Cheesecake</span>
+              <span class="subtitle">organik labne • incir kompostosu</span>
+            </div>
+            <span class="recipe-price">145₺</span>
+          </div>
+          <p>Tam buğday taban üzerine labneli cheesecake, üstüne soğuk infüze incir kompostosu ve kavrulmuş badem kırıkları.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="preorder">
+      <div>
+        <div class="pill">ön sipariş</div>
+        <h2>Masada hazır olmasını istediğin tatları işaretle</h2>
+        <p>Rezervasyon öncesi içecek, ara sıcak ve tatlı tercihlerini seç; "Seçimleri göster" butonuna bastığında tercihlerin alttaki rezervasyon bölümünde listelenir.</p>
+      </div>
+
+      <form class="preorder-form">
+        <fieldset>
+          <legend>İçecekler</legend>
+          <div class="preorder-grid">
+            <label class="option-card">
+              <input type="checkbox" value="Safranlı Honey Latte">
+              <div class="option-copy">
+                <strong>Safranlı Honey Latte</strong>
+                <small>Safran + çiçek balı</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Kakuleli Soğuk Brew Tonic">
+              <div class="option-copy">
+                <strong>Kakuleli Soğuk Brew Tonic</strong>
+                <small>Kakule + bergamot tonik</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Yuzu Espresso Tonic">
+              <div class="option-copy">
+                <strong>Yuzu Espresso Tonic</strong>
+                <small>Narenciye kabukları</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Lavantalı Cold Brew">
+              <div class="option-copy">
+                <strong>Lavantalı Cold Brew</strong>
+                <small>Çiçeksi buz demleme</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="MKO Rafine Espresso">
+              <div class="option-copy">
+                <strong>MKO Rafine Espresso</strong>
+                <small>Darjeeling aromalı</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Hibiskus Fizz Tonic">
+              <div class="option-copy">
+                <strong>Hibiskus Fizz Tonic</strong>
+                <small>Hibiskus + biberiye köpüğü</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Bademli Iced Cortado">
+              <div class="option-copy">
+                <strong>Bademli Iced Cortado</strong>
+                <small>Soğuk badem sütü</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Tahinli Mocha">
+              <div class="option-copy">
+                <strong>Tahinli Mocha</strong>
+                <small>Susam kreması + espresso</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Nane Limon Kombucha">
+              <div class="option-copy">
+                <strong>Nane Limon Kombucha</strong>
+                <small>Cold brew ilaveli</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Karamelli Nitro Brew">
+              <div class="option-copy">
+                <strong>Karamelli Nitro Brew</strong>
+                <small>Vegan karamelli krema</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Satsuma Iced Tea">
+              <div class="option-copy">
+                <strong>Satsuma Iced Tea</strong>
+                <small>Satsuma kabuk + beyaz çay</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Çikolatalı Affogato">
+              <div class="option-copy">
+                <strong>Çikolatalı Affogato</strong>
+                <small>Espresso + kakao sorbe</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Hindistan Cevizli Latte">
+              <div class="option-copy">
+                <strong>Hindistan Cevizli Latte</strong>
+                <small>Kavrulmuş hindistan cevizi</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Zencefilli Latte Tonic">
+              <div class="option-copy">
+                <strong>Zencefilli Latte Tonic</strong>
+                <small>Taze zencefil + tonik</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Assam Masala Chai">
+              <div class="option-copy">
+                <strong>Assam Masala Chai</strong>
+                <small>Sütlü baharatlı çay</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Keten Tohumlu Smooth Brew">
+              <div class="option-copy">
+                <strong>Keten Tohumlu Smooth Brew</strong>
+                <small>Soğuk kahve + chia köpük</small>
+              </div>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ara sıcaklar & yemekler</legend>
+          <div class="preorder-grid">
+            <label class="option-card">
+              <input type="checkbox" value="Trüflü Burrata Tost">
+              <div class="option-copy">
+                <strong>Trüflü Burrata Tost</strong>
+                <small>Ekşi maya + trüf tuzu</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Mahlepli Simit & Labne">
+              <div class="option-copy">
+                <strong>Mahlepli Simit & Labne</strong>
+                <small>Rezeneli turşu eşliğinde</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Zahterli Peynir Tabağı">
+              <div class="option-copy">
+                <strong>Zahterli Peynir Tabağı</strong>
+                <small>Yerel üreticiden seçki</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Fırınlanmış Enginar Kalbi">
+              <div class="option-copy">
+                <strong>Fırınlanmış Enginar Kalbi</strong>
+                <small>Limon kabuğu gremolata</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Yaban Mersinli Peynirli Börek">
+              <div class="option-copy">
+                <strong>Yaban Mersinli Peynirli Börek</strong>
+                <small>Mascarpone dolgulu</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Adaçaylı Gnocchi">
+              <div class="option-copy">
+                <strong>Adaçaylı Gnocchi</strong>
+                <small>Tereyağlı adaçayı sos</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Izgara Halloumi Panzanella">
+              <div class="option-copy">
+                <strong>Izgara Halloumi Panzanella</strong>
+                <small>Domates & ekşi maya</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Kabak Çekirdekli Bruschetta">
+              <div class="option-copy">
+                <strong>Kabak Çekirdekli Bruschetta</strong>
+                <small>Fırın kabak + ricotta</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Baharatlı Karnabahar Taco">
+              <div class="option-copy">
+                <strong>Baharatlı Karnabahar Taco</strong>
+                <small>Sumaklı yoğurt sos</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Izgara Somon Bao">
+              <div class="option-copy">
+                <strong>Izgara Somon Bao</strong>
+                <small>Miso glazeli</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Fermente Kinoa Salatası">
+              <div class="option-copy">
+                <strong>Fermente Kinoa Salatası</strong>
+                <small>Narlı mikro yeşiller</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Köz Patlıcanlı Mini Taco">
+              <div class="option-copy">
+                <strong>Köz Patlıcanlı Mini Taco</strong>
+                <small>Tahinli yoğurt</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Çifte Peynirli Focaccia">
+              <div class="option-copy">
+                <strong>Çifte Peynirli Focaccia</strong>
+                <small>Ezine + burrata</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Kuzu İncik Slider">
+              <div class="option-copy">
+                <strong>Kuzu İncik Slider</strong>
+                <small>Balzamik glaze</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Mantarlı Risotto Cups">
+              <div class="option-copy">
+                <strong>Mantarlı Risotto Cups</strong>
+                <small>Trüf yağı dokunuşu</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Girit Usulü Kabak Çiçeği Sarma">
+              <div class="option-copy">
+                <strong>Girit Usulü Kabak Çiçeği Sarma</strong>
+                <small>Limonlu zeytinyağlı</small>
+              </div>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tatlılar</legend>
+          <div class="preorder-grid">
+            <label class="option-card">
+              <input type="checkbox" value="İncirli Karamel Cheesecake">
+              <div class="option-copy">
+                <strong>İncirli Karamel Cheesecake</strong>
+                <small>Organik labne + incir sosu</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Fıstıklı Paris-Brest">
+              <div class="option-copy">
+                <strong>Fıstıklı Paris-Brest</strong>
+                <small>Pistachio kreması</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Lavantalı Çikolata Kap">
+              <div class="option-copy">
+                <strong>Lavantalı Çikolata Kap</strong>
+                <small>Lavanta kreması + bitter</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Portakal Çiçekli Profiterol">
+              <div class="option-copy">
+                <strong>Portakal Çiçekli Profiterol</strong>
+                <small>Beyaz çikolata glazür</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Karamelize Muzlu Tart">
+              <div class="option-copy">
+                <strong>Karamelize Muzlu Tart</strong>
+                <small>Tahilli taban</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Tahinli Blondie">
+              <div class="option-copy">
+                <strong>Tahinli Blondie</strong>
+                <small>Kavrulmuş susam krokan</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Matcha Mille Crepe">
+              <div class="option-copy">
+                <strong>Matcha Mille Crepe</strong>
+                <small>Kat kat matcha kreması</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Kestanelli Tiramisu">
+              <div class="option-copy">
+                <strong>Kestanelli Tiramisu</strong>
+                <small>Espresso ile ıslatılmış</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Baklava Lokması">
+              <div class="option-copy">
+                <strong>Baklava Lokması</strong>
+                <small>Antep fıstığı dolgulu</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Çilekli Pavlova">
+              <div class="option-copy">
+                <strong>Çilekli Pavlova</strong>
+                <small>Portakal çiçeği kreması</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Üçlü Çikolata Mousse">
+              <div class="option-copy">
+                <strong>Üçlü Çikolata Mousse</strong>
+                <small>Sütlü, bitter, ruby</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Earl Grey Panna Cotta">
+              <div class="option-copy">
+                <strong>Earl Grey Panna Cotta</strong>
+                <small>Bergamot sos</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Balkabaklı Crumble">
+              <div class="option-copy">
+                <strong>Balkabaklı Crumble</strong>
+                <small>Fındıklı streusel</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Tuzlu Karamelli Brownie">
+              <div class="option-copy">
+                <strong>Tuzlu Karamelli Brownie</strong>
+                <small>Deniz tuzu kristalli</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Vişneli Peynir Mousse">
+              <div class="option-copy">
+                <strong>Vişneli Peynir Mousse</strong>
+                <small>Reçel dolgulu</small>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="Antep Fıstıklı Dondurmalı Kat">
+              <div class="option-copy">
+                <strong>Antep Fıstıklı Dondurmalı Kat</strong>
+                <small>Kaymaklı dondurma + çıtır kataifi</small>
+              </div>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="preorder-actions">
+          <button type="button" class="preorder-apply">Seçimleri göster</button>
+          <span class="preorder-hint">Seçimleri rezervasyon formundaki listeye gönderir.</span>
+        </div>
+      </form>
+    </section>
+
+    <section id="rezervasyon" class="reservation">
+      <div>
+        <div class="pill">rezervasyon</div>
+        <h2>Masanda yer açalım</h2>
+        <p>Haftanın her günü 09.00-23.00 arası açığız. Çalışma, kutlama veya tadım seansı fark etmez; formu doldur, barista ekibi sana birkaç dakika içinde dönüş yapsın.</p>
+      </div>
+      <div class="selection-preview" aria-live="polite">
+        <span class="preview-label">Seçilen yiyecek ve içecekler</span>
+        <p class="preview-empty">Henüz seçim yapılmadı.</p>
+        <ul class="preview-list"></ul>
+      </div>
+      <form id="reservation-form">
+        <div>
+          <label for="guest-name">Ad soyad</label>
+          <input id="guest-name" name="name" type="text" placeholder="Merve Kaya" required>
+        </div>
+        <div>
+          <label for="guest-mail">E-posta</label>
+          <input id="guest-mail" name="email" type="email" placeholder="merve@example.com" required>
+        </div>
+        <div>
+          <label for="guest-phone">Telefon</label>
+          <input id="guest-phone" name="phone" type="tel" placeholder="05XX XXX XX XX" pattern="[0-9 +]{10,15}" required>
+        </div>
+        <div>
+          <label for="guest-count">Kişi sayısı</label>
+          <input id="guest-count" name="size" type="number" min="1" max="20" placeholder="Örn. 4" required>
+        </div>
+        <div>
+          <label for="guest-date">Tarih</label>
+          <input id="guest-date" name="date" type="date" required>
+        </div>
+        <div>
+          <label for="guest-note">Not</label>
+          <textarea id="guest-note" name="note" placeholder="Kutlama, atölye veya özel isteklerin..."></textarea>
+        </div>
+        <button type="submit">Rezervasyon yap</button>
+      </form>
+    </section>
+
+    <footer>
+      <span>MKO Cafe • Kuloğlu Mh. İstanbul</span>
+    </footer>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
